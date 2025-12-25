@@ -1,36 +1,67 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 📚 LibraTech Solutions - Intelligent Library Management
 
-## Getting Started
+**LibraTech** est une solution complète de gestion de bibliothèque, conçue pour offrir une expérience fluide tant pour les **Lecteurs** que pour les **Responsables** de bibliothèque.
 
-First, run the development server:
+![LibraTech Dashboard](/public/next.svg) <!-- Placeholder for a real logo/banner if needed -->
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## ✨ Fonctionnalités Clés
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 📖 Pour les Lecteurs (Adhérents)
+- **Catalogue Inteligent** : Recherche par titre, auteur et **ISBN**.
+- **Filtres Avancés** : Affichage des livres "En rayon uniquement".
+- **Notifications Réelles** : Alertes pour les retards de prêt et la disponibilité des livres réservés.
+- **Ma Carte** : Suivi en temps réel des emprunts et réservations en cours.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 🛠 Pour les Responsables (Admin)
+- **Registre Complet** : Interface d'ajout et d'édition rapide (Inline editing) des volumes.
+- **Gestion ISBN** : Support natif des codes ISBN pour un inventaire professionnel.
+- **Analytique Hub** : Tableaux de bord interactifs montrant la distribution des catégories et l'état des prêts.
+- **Gestion des Flux** : Suivi simplifié des retours et des membres.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## 🚀 Installation et Démarrage
 
-To learn more about Next.js, take a look at the following resources:
+### Prérequis
+- Node.js 18+
+- Un compte [Supabase](https://supabase.com)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Étapes
+1. **Cloner le projet**
+   ```bash
+   git clone https://github.com/votre-repo/libra.git
+   cd libra
+   ```
+2. **Installer les dépendances**
+   ```bash
+   npm install
+   ```
+3. **Configurer les variables d'environnement**
+   Créez un fichier `.env.local` :
+   ```env
+   NEXT_PUBLIC_SUPABASE_URL=votre_url_supabase
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=votre_cle_anon_supabase
+   ```
+4. **Lancer le serveur**
+   ```bash
+   npm run dev
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+---
 
-## Deploy on Vercel
+## 🏗 Architecture Technique
+- **Framework** : Next.js 14+ (App Router)
+- **Base de Données** : PostgreSQL via Supabase
+- **Authentification** : Supabase Auth (RBAC)
+- **Styling** : Tailwind CSS
+- **Standard** : Conforme aux exigences **ISO/IEC 29110 (Basic Profile)**.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## 📂 Documentation Additionnelle
+- [Guide Utilisateur](file:///c:/Users/bessm/Desktop/libra/UserGuide.md)
+- [Documentation Technique](file:///c:/Users/bessm/Desktop/libra/TechnicalDocumentation.md)
+- [Dossier Conformité ISO 29110](file:///c:/Users/bessm/Desktop/libra/ISO_29110/)
+
+---
+*Développé par ASMA pour LibraTech Solutions.*

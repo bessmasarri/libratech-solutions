@@ -1,26 +1,122 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--text);
+  --color-card: var(--card);
+  --color-card-foreground: var(--text);
+  --color-popover: var(--card);
+  --color-popover-foreground: var(--text);
+  --color-primary: var(--primary);
+  --color-primary-foreground: #ffffff;
+  --color-secondary: var(--primary-light);
+  --color-secondary-foreground: #ffffff;
+  --color-muted: var(--bg-light);
+  --color-muted-foreground: var(--text-secondary);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--text);
+  --color-destructive: #b91c1c;
+  --color-destructive-foreground: #ffffff;
+  --color-border: var(--border);
+  --color-input: var(--glass-bg);
+  --color-ring: var(--accent);
+  --radius-sm: 0.6rem;
+  --radius-md: 0.8rem;
+  --radius-lg: 1rem;
 }
 
+:root {
+  /* Library Theme - "Old Style" (Vintage Parchment & Leather) */
+  --primary: #4e342e;
+  /* Cuir brun foncé */
+  --primary-light: #795548;
+  /* Cuir clair */
+  --accent: #b08d55;
+  /* Laiton / Or vieilli */
+
+  /* Backgrounds - Vintage Paper */
+  --bg-light: #f2efe5;
+  /* Parchemin */
+  --bg-dark: #f2efe5;
+  /* Force light mode */
+
+  --card-light: #fffefb;
+  /* Papier à lettres ancien */
+  --card-dark: #fffefb;
+
+  --text-primary: #2d241e;
+  /* Encre noire vieillie */
+  --text-secondary: #5d4037;
+  /* Encre sépia */
+
+  --border: #d7ccc8;
+  /* Bordure papier */
+
+  /* Shadows - Warm & Deep */
+  --shadow-sm: 0 1px 3px rgba(62, 39, 35, 0.1);
+  --shadow-md: 0 6px 12px -2px rgba(62, 39, 35, 0.15);
+  --shadow-lg: 0 12px 24px -4px rgba(62, 39, 35, 0.2);
+  --shadow-glow: 0 0 15px rgba(176, 141, 85, 0.2);
+
+  --glass-bg: rgba(255, 254, 251, 0.9);
+  --glass-border: 1px solid rgba(78, 52, 46, 0.15);
+
+  --transition: all 0.3s ease-out;
+  --radius: 1rem;
+  /* Retour à des coins élégants mais pas trop ronds (style carnet) */
+
+  /* Tailwind Mapping */
+  --bg: var(--bg-light);
+  --card: var(--card-light);
+  --text: var(--text-primary);
+  --text-secondary: var(--text-secondary);
+}
+
+/* 
 @media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  /* Disabled to enforce 'Beige & Marron' theme as requested 
+} 
+*/
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.logo span {
+  font-family: 'Lora', serif;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate {
+  animation: slideUp 0.6s ease-out forwards;
 }
