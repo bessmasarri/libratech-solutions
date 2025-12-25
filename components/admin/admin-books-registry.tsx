@@ -207,7 +207,8 @@ export function AdminBooksRegistry() {
                 />
             </div>
 
-            <div className="border rounded-xl overflow-hidden bg-card shadow-sm">
+            {/* Desktop Table View */}
+            <div className="hidden md:block border rounded-xl overflow-hidden bg-card shadow-sm">
                 <table className="w-full text-left border-collapse">
                     <thead className="bg-muted/50 text-muted-foreground uppercase text-[10px] tracking-widest font-bold">
                         <tr>
@@ -326,6 +327,121 @@ export function AdminBooksRegistry() {
                         )}
                     </tbody>
                 </table>
+            </div>
+
+            {/* Mobile Card View */}
+            <div className="md:hidden space-y-4">
+                {loading ? (
+                    <div className="flex justify-center py-10">
+                        <Loader2 className="w-8 h-8 animate-spin text-primary/50" />
+                    </div>
+                ) : filteredBooks.length === 0 ? (
+                    <div className="text-center py-10 text-muted-foreground italic">
+                        Aucun livre trouvé.
+                    </div>
+                ) : (
+                    filteredBooks.map((book) => {
+                        const editing = isEditing === book.id && editData
+                        return (
+                            <Card key={book.id} className={`${editing ? 'border-primary bg-primary/5' : ''}`}>
+                                <CardContent className="p-4 space-y-3">
+                                    {editing ? (
+                                        <>
+                                            <div className="space-y-2">
+                                                <Label className="text-xs text-muted-foreground">Titre</Label>
+                                                <Input className="font-bold" value={editData.title} onChange={e => setEditData({ ...editData, title: e.target.value })} />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label className="text-xs text-muted-foreground">Auteur</Label>
+                                                <Input value={editData.author} onChange={e => setEditData({ ...editData, author: e.target.value })} />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label className="text-xs text-muted-foreground">ISBN</Label>
+                                                <Input className="font-mono text-sm" value={editData.isbn} onChange={e => setEditData({ ...editData, isbn: e.target.value })} />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label className="text-xs text-muted-foreground">Catégorie</Label>
+                                                <Input value={editData.category} onChange={e => setEditData({ ...editData, category: e.target.value })} />
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label className="text-xs text-muted-foreground">État</Label>
+                                                <select
+                                                    className="w-full h-10 px-3 py-2 bg-background border rounded-md text-sm"
+                                                    value={editData.status}
+                                                    onChange={e => setEditData({ ...editData, status: e.target.value as any })}
+                                                >
+                                                    <option value="available">Disponible</option>
+                                                    <option value="borrowed">Emprunté</option>
+                                                    <option value="reserved">Réservé</option>
+                                                    <option value="maintenance">Maintenance</option>
+                                                </select>
+                                            </div>
+                                            <div className="space-y-2">
+                                                <Label className="text-xs text-muted-foreground">Quantité Totale</Label>
+                                                <Input
+                                                    type="number"
+                                                    value={editData.quantity}
+                                                    onChange={e => setEditData({ ...editData, quantity: parseInt(e.target.value) })}
+                                                />
+                                            </div>
+                                            <div className="flex gap-2 pt-2">
+                                                <Button onClick={handleUpdate} className="flex-1 bg-green-600 hover:bg-green-700 text-white">
+                                                    <Check className="w-4 h-4 mr-2" />
+                                                    Enregistrer
+                                                </Button>
+                                                <Button onClick={cancelEditing} variant="outline" className="flex-1">
+                                                    <X className="w-4 h-4 mr-2" />
+                                                    Annuler
+                                                </Button>
+                                            </div>
+                                        </>
+                                    ) : (
+                                        <>
+                                            <div>
+                                                <div className="font-bold text-lg text-foreground">{book.title}</div>
+                                                <div className="text-sm text-muted-foreground mt-1">{book.author}</div>
+                                                {book.isbn && <div className="text-xs text-primary/70 font-mono mt-1">ISBN: {book.isbn}</div>}
+                                            </div>
+
+                                            <div className="grid grid-cols-2 gap-3 pt-2 border-t">
+                                                <div>
+                                                    <div className="text-xs text-muted-foreground mb-1">Catégorie</div>
+                                                    <div className="text-sm font-medium">{book.category}</div>
+                                                </div>
+                                                <div>
+                                                    <div className="text-xs text-muted-foreground mb-1">État</div>
+                                                    <span className={`inline-block px-2 py-1 rounded-full text-[10px] uppercase font-bold ${book.status === 'available' ? 'bg-green-100 text-green-700' :
+                                                        book.status === 'maintenance' ? 'bg-orange-100 text-orange-700' :
+                                                            'bg-blue-100 text-blue-700'
+                                                        }`}>
+                                                        {book.status === 'available' ? 'Disponible' :
+                                                            book.status === 'maintenance' ? 'Maintenance' :
+                                                                book.status}
+                                                    </span>
+                                                </div>
+                                                <div>
+                                                    <div className="text-xs text-muted-foreground mb-1">Stock</div>
+                                                    <div className="text-sm font-mono font-medium">{book.available_quantity}/{book.quantity}</div>
+                                                </div>
+                                            </div>
+
+                                            <div className="flex gap-2 pt-3 border-t">
+                                                <Button onClick={() => startEditing(book)} className="flex-1 bg-primary text-white">
+                                                    <Edit2 className="w-4 h-4 mr-2" />
+                                                    Modifier
+                                                </Button>
+                                                <Button onClick={() => handleDelete(book.id)} variant="outline" className="flex-1 text-red-600 border-red-200 hover:bg-red-50">
+                                                    <Trash2 className="w-4 h-4 mr-2" />
+                                                    Supprimer
+                                                </Button>
+                                            </div>
+                                        </>
+                                    )}
+                                </CardContent>
+                            </Card>
+                        )
+                    })
+                )}
             </div>
         </div>
     )
