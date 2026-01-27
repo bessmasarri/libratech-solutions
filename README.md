@@ -56,14 +56,40 @@
 - **Styling** : Tailwind CSS
 - **Standard** : Conforme aux exigences **ISO/IEC 29110 (Basic Profile)**.
 
----
 
-## 📂 Documentation Additionnelle
-- [Guide Utilisateur](file:///c:/Users/bessm/Desktop/libra/UserGuide.md)
-- [Documentation Technique](file:///c:/Users/bessm/Desktop/libra/TechnicalDocumentation.md)
-- [Dossier Conformité ISO 29110](file:///c:/Users/bessm/Desktop/libra/ISO_29110/)
 
 ---
 *Développé par bessma sarri pour LibraTech Solutions.*
 
 https://drive.google.com/drive/u/0/folders/1LtshJivBYjrX4V-0NZcXpEl0xPm02wxY?fbclid=IwY2xjawNR7p5leHRuA2FlbQIxMQABHoLq5B-rJGhqmIL4YVUE2i6vS3J7lY63gfTsWlj2S5Pxs8iOyOuRDF9dHGBR_aem_VFLUwd12cw3BsQAeDw4-Bw
+
+-------------------------------------------------------------------------------
+🌐 ACCÈS AUX RÉALISATIONS
+-------------------------------------------------------------------------------
+
+🔗 **Site déployé (Lecteur)**  
+https://libratech-solutions.netlify.app/
+
+🔗 **Site déployé (Responsable / Admin)**  
+https://libratech-solutions.netlify.app/admin-login
+
+🔗 **Code source (GitHub)**  
+https://github.com/bessmasarri/libratech-solutions
+
+🔗 **Dossier ISO – 10 Étapes + code (LTS_biblio.zip)**  
+https://drive.google.com/drive/folders/1LtshJivBYjrX4V-0NZcXpEl0xPm02wxY?usp=drive_link
+
+-------------------------------------------------------------------------------
+🔑 COMPTES DE TEST
+-------------------------------------------------------------------------------
+
+### 1️⃣ Rôle Responsable (Bibliothécaire)
+- **Email** : mahfouf.asma@gmail.com  
+- **Mot de passe** : 123456  
+
+### 2️⃣ Rôle Lecteur (Utilisateur)
+- **Email** : userm@gmail.com  
+- **Mot de passe** : 123456  
+
+📝 *La création de nouveaux comptes lecteurs est également disponible depuis l’interface utilisateur.*
+
